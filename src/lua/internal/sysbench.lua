@@ -163,9 +163,12 @@ function sysbench.report_cumulative_csv(stat)
       print("TEST SUMMARY:")
       print("TotalTime,RunningThreads,totalEvents,Events/s," ..
             "Tot Operations,operations/s,tot reads,reads/s,Tot writes,writes/s," ..
-            "oterOps/s,latencyPct95(μs) ,Tot errors,errors/s,Tot reconnects,reconnects/s," ..
-            "Latency(ms) min, Latency(ms) max, Latency(ms) avg, Latency(ms) sum"
+            "oterOps/s,latencyPct" .. sysbench.opt.percentile .. "(ms)," ..
+            "Tot errors,errors/s,Tot reconnects,reconnects/s," ..
+            "Latency(ms) min,Latency(ms) max,Latency(ms) avg,Latency(ms) sum"
       )
+      -- The C core passes every latency in seconds: we convert all of them
+      -- to milliseconds so the whole row uses one unit.
       local seconds = stat.time_interval
       print(string.format("%.0f,%u,%4.2f,%4.2f," ..
                           "%4.2f,%4.2f,%4.2f,%4.2f,%4.2f,%4.2f," ..
@@ -189,10 +192,10 @@ function sysbench.report_cumulative_csv(stat)
                        stat.errors / seconds,
                        stat.reconnects,
                        stat.reconnects / seconds,
-                       stat.latency_min,
-                       stat.latency_max,
-                       stat.latency_avg,
-                       stat.latency_sum
+                       stat.latency_min * 1000,
+                       stat.latency_max * 1000,
+                       stat.latency_avg * 1000,
+                       stat.latency_sum * 1000
     ))
 end
 
