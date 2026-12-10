@@ -88,7 +88,8 @@ SELECT ct.producer_id, tf.band,
 FROM consumption_day{t} cd DAY_TARIFF
 JOIN contract{t} ct ON ct.customer_id = cd.customer_id AND ct.valid_from <= cd.day AND cd.day < ct.valid_to
 WHERE cd.customer_id = {customer} AND CD_RANGE
-GROUP BY ct.producer_id, tf.band WITH ROLLUP]]},
+GROUP BY ct.producer_id, tf.band WITH ROLLUP
+ORDER BY ct.producer_id, tf.band]]},
 
    {name = "cq3", group = "c", subject = "customer",
     question = "customer X: each year against the year before and against the average of its kind in its region",
@@ -295,7 +296,8 @@ SELECT l.region_id, cu.location_id, cu.kind, SUM(cd.kwh) AS kwh, COUNT(DISTINCT 
 FROM consumption_day{t} cd
 JOIN customer{t} cu ON cu.id = cd.customer_id
 JOIN location{t} l ON l.id = cu.location_id
-GROUP BY l.region_id, cu.location_id, cu.kind WITH ROLLUP]]},
+GROUP BY l.region_id, cu.location_id, cu.kind WITH ROLLUP
+ORDER BY l.region_id, cu.location_id, cu.kind]]},
 
    {name = "a5", group = "a",
     question = "30-day moving average of daily production per location: its monthly low and high",
